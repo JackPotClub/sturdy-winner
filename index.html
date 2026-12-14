@@ -3,599 +3,372 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhonPe Cashback - Channel Verification</title>
+  <title>PhonPe Cashback - Claim ₹399 Cashback</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Poppins Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'spin-slow': 'spin 8s linear infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+          },
+          keyframes: {
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.75', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.03)' },
+            },
+            shake: {
+              '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+              '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+              '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+              '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    .steps-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .steps-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 9999px;
+    }
+    .steps-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #8b5cf6 0%, #ec4899 100%);
+      border-radius: 9999px;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #0d0618;
-      color: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      overflow-x: hidden;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      background: linear-gradient(180deg, #160a2a 0%, #0d0618 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-left: 1px solid rgba(168, 85, 247, 0.16);
-      border-right: 1px solid rgba(168, 85, 247, 0.16);
-    }
-
-    .top-bar {
-      height: 4px;
-      background: linear-gradient(90deg, #8b2cf5, #ec4899);
-    }
-
-    .header {
-      padding: 22px 16px 16px;
-      text-align: center;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.16);
-    }
-
-    .logo-ring {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #8b2cf5, #ec4899);
-      box-shadow: 0 0 24px rgba(236, 72, 153, 0.45);
-    }
-
-    .logo-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      background: #0d0618;
-    }
-
-    .brand-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .badge-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cashback-badge {
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #fbcfe8;
-      background: rgba(139, 44, 245, 0.25);
-      border: 1px solid rgba(236, 72, 153, 0.45);
-    }
-
-    .phone-badge {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #a7f3d0;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-    }
-
-    .phone-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-    }
-
-    .content {
-      flex: 1;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .status-box {
-      background: #1b102d;
-      border: 1px solid rgba(168, 85, 247, 0.24);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .status-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .step-tag {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: rgba(139, 44, 245, 0.28);
-      color: #f3e8ff;
-    }
-
-    .step-indicators {
-      display: flex;
-      gap: 5px;
-    }
-
-    .indicator {
-      height: 6px;
-      width: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-      transition: all 0.25s ease;
-    }
-
-    .indicator.active {
-      width: 22px;
-      background: linear-gradient(90deg, #8b2cf5, #ec4899);
-    }
-
-    .indicator.done {
-      background: #10b981;
-    }
-
-    .status-desc {
-      font-size: 12.5px;
-      color: #e9d5ff;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .rem-text {
-      color: #f472b6;
-    }
-
-    .rem-text.complete {
-      color: #34d399;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 7px;
-      background: #0d0618;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #8b2cf5, #ec4899);
-      transition: width 0.3s ease;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #f3e8ff;
-      margin-bottom: 10px;
-    }
-
-    .heading-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      background: linear-gradient(135deg, #8b2cf5, #ec4899);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .channel-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      background: #1b102d;
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 14px;
-      padding: 12px;
-      text-decoration: none;
-      color: #ffffff;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .channel-card:active {
-      transform: scale(0.97);
-    }
-
-    .channel-card.joined {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: #10b981;
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .tg-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #26A5E4;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(38, 165, 228, 0.4);
-      flex-shrink: 0;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .channel-card.joined .tg-badge {
-      background: #10b981;
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.55);
-    }
-
-    .card-index {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(139, 44, 245, 0.25);
-      color: #e9d5ff;
-    }
-
-    .channel-card.joined .card-index {
-      background: rgba(16, 185, 129, 0.22);
-      color: #a7f3d0;
-    }
-
-    .card-name {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .card-btn {
-      width: 100%;
-      padding: 8px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #ffffff;
-      background: linear-gradient(90deg, #8b2cf5, #ec4899);
-    }
-
-    .channel-card.joined .card-btn {
-      background: rgba(16, 185, 129, 0.22);
-      border: 1px solid #34d399;
-      color: #4ade80;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .footer {
-      position: sticky;
-      bottom: 0;
-      padding: 12px 16px 18px;
-      background: linear-gradient(to top, #0d0618 80%, rgba(13, 6, 24, 0));
-      border-top: 1px solid rgba(168, 85, 247, 0.16);
-    }
-
-    .toast {
-      display: none;
-      margin-bottom: 10px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      background: rgba(236, 72, 153, 0.22);
-      border: 1px solid rgba(244, 114, 182, 0.55);
-      color: #fbcfe8;
-    }
-
-    .toast.show {
-      display: block;
-    }
-
-    .action-btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      background: #1b102d;
-      color: #e9d5ff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .action-btn.ready {
-      border: none;
-      background: linear-gradient(90deg, #8b2cf5, #ec4899);
-      color: #ffffff;
-      box-shadow: 0 6px 22px rgba(236, 72, 153, 0.45);
+    .neon-ring-outer {
+      background: conic-gradient(from 180deg at 50% 50%, #38bdf8 0deg, #a855f7 120deg, #ec4899 240deg, #38bdf8 360deg);
     }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <div>
-      <div class="top-bar"></div>
+<body class="min-h-screen bg-[#120722] text-white font-sans antialiased flex items-center justify-center p-0 sm:p-4 selection:bg-pink-500 selection:text-white overflow-x-hidden">
 
-      <header class="header">
-        <div class="logo-ring">
-          <img src="https://raw.githubusercontent.com/JackPotClub/expert-telegram/d3b3fed780d0a268a3b76997ee75c1fc655c401e/IMG_94b2bcbf-2b24-40e9-9787-157df10d0aac.jpg" alt="PhonPe Cashback" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%235f259f%22/%3E%3Ctext x=%2250%22 y=%2265%22 font-size=%2248%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3E%E2%82%B9%3C/text%3E%3C/svg%3E';" />
-        </div>
-        <h1 class="brand-title">PhonPe Cashback</h1>
-        <div class="badge-row">
-          <span class="cashback-badge">₹399 Cashback</span>
-          <span class="phone-badge" id="phoneBadge">
-            <span class="phone-dot"></span>
-            <span id="phoneText"></span>
-          </span>
-        </div>
-      </header>
-
-      <main class="content">
-        <section class="status-box">
-          <div class="status-top">
-            <span class="step-tag" id="stepTag">Step 1 of 2</span>
-            <div class="step-indicators">
-              <span class="indicator active" id="ind1"></span>
-              <span class="indicator" id="ind2"></span>
-            </div>
-          </div>
-          <p class="status-desc" id="statusDesc">
-            Pehle neeche diye gaye <strong>7 Telegram Channels</strong> join karein aur phir <strong>Done</strong> dabayein.
-          </p>
-          <div class="progress-meta">
-            <span id="joinedCountText">0 / 7 Joined</span>
-            <span class="rem-text" id="remCountText">7 Remaining</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="barFill"></div>
-          </div>
-        </section>
-
-        <!-- Step 1: First 7 Channels -->
-        <section id="step1Section">
-          <div class="section-heading">
-            <span class="heading-dot"></span>
-            <span>First Page Channels (7)</span>
-          </div>
-          <div class="grid" id="grid1">
-            <a class="channel-card" href="https://t.me/+J4XZq19JfiNiZGJl" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#1</span></div>
-              <div class="card-name">Channel 1</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+s_4XPKKqC7YyYjVl" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#2</span></div>
-              <div class="card-name">Channel 2</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+Ym3KTBrBspBhNzU1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#3</span></div>
-              <div class="card-name">Channel 3</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+9x1aVAiF9QEzYTY1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#4</span></div>
-              <div class="card-name">Channel 4</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+loCkwrkOYOYyZTM1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#5</span></div>
-              <div class="card-name">Channel 5</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+_CJrSDVT5L5kYWQ1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#6</span></div>
-              <div class="card-name">Channel 6</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+LbofIEQVYQA3Zjg1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#7</span></div>
-              <div class="card-name">Channel 7</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-          </div>
-        </section>
-
-        <!-- Step 2: Remaining 6 Channels -->
-        <section id="step2Section" class="hidden">
-          <div class="section-heading">
-            <span class="heading-dot"></span>
-            <span>Second Page Channels (6)</span>
-          </div>
-          <div class="grid" id="grid2">
-            <a class="channel-card" href="https://t.me/+Ce1OG6uFbJE1YWRl" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#1</span></div>
-              <div class="card-name">Channel 8</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+onNKVAsDBQNkMTI1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#2</span></div>
-              <div class="card-name">Channel 9</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+q2wrCFuSGEpiYjY1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#3</span></div>
-              <div class="card-name">Channel 10</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+CLEmu4WwGvZmYzg1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#4</span></div>
-              <div class="card-name">Channel 11</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+drM0h7PfSlwzZTRl" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#5</span></div>
-              <div class="card-name">Channel 12</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-            <a class="channel-card" href="https://t.me/+4FtC7ZIF4okyYjI1" target="_blank" rel="noopener noreferrer" onclick="joinChannel(this)">
-              <div class="card-head"><span class="tg-badge">✈</span><span class="card-index">#6</span></div>
-              <div class="card-name">Channel 13</div>
-              <div class="card-btn">Join Channel</div>
-            </a>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <footer class="footer">
-      <div class="toast" id="toastMsg">Pehle sabhi 7 channels join karein!</div>
-      <button type="button" class="action-btn" id="actionBtn" onclick="handleDoneClick()">Done →</button>
-    </footer>
+  <!-- Ambient Background Radial Glows -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[350px] bg-purple-700/25 rounded-full blur-[110px]"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[450px] h-[300px] bg-fuchsia-700/15 rounded-full blur-[120px]"></div>
   </div>
 
-  <script>
-    var step = 1;
-    var toastTimer = null;
+  <!-- Centered Mobile App Container -->
+  <main class="relative w-full max-w-md min-h-screen sm:min-h-[760px] bg-gradient-to-b from-[#23103a] via-[#1a0b2e] to-[#120722] sm:rounded-[32px] sm:border sm:border-purple-500/20 shadow-[0_20px_70px_rgba(0,0,0,0.75)] flex flex-col justify-between px-5 pt-9 pb-7 overflow-hidden">
+    
+    <!-- Top Subtle Violet Border Glow -->
+    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-purple-600 via-pink-500 to-indigo-500 opacity-80"></div>
 
-    var params = new URLSearchParams(window.location.search);
-    var phone = params.get('phone') || params.get('mobile') || params.get('number');
-    if (phone) {
-      document.getElementById('phoneText').textContent = phone;
-      document.getElementById('phoneBadge').style.display = 'inline-flex';
-    }
+    <!-- Upper Section: Logo, Brand, Cashback Pill, Input & CTA -->
+    <div class="flex flex-col items-center w-full">
+      
+      <!-- Circular Glowing Ring Frame -->
+      <div class="relative flex items-center justify-center mb-4">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400 via-purple-500 to-pink-500 blur-md opacity-60 animate-pulse-glow"></div>
+        
+        <div class="relative w-24 h-24 rounded-full p-[2.5px] neon-ring-outer shadow-[0_0_25px_rgba(168,85,247,0.45)] flex items-center justify-center">
+          <div class="w-full h-full rounded-full bg-[#1a0b2e] p-1.5 flex items-center justify-center">
+            <img 
+              src="https://raw.githubusercontent.com/JackPotClub/expert-telegram/d3b3fed780d0a268a3b76997ee75c1fc655c401e/IMG_94b2bcbf-2b24-40e9-9787-157df10d0aac.jpg" 
+              alt="PhonPe Cashback Logo"
+              onerror="this.onerror=null; this.src='https://placehold.co/200x200/7e22ce/ffffff?text=PP';"
+              class="w-full h-full object-cover rounded-full border border-white/15"
+            />
+          </div>
+        </div>
+      </div>
 
-    function showToast(msg) {
-      var toastMsg = document.getElementById('toastMsg');
-      toastMsg.textContent = msg;
-      toastMsg.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        toastMsg.classList.remove('show');
-      }, 2400);
-    }
+      <!-- Brand Title -->
+      <h1 class="text-[21px] font-bold tracking-tight text-white mb-2.5 drop-shadow-sm">
+        PhonPe Cashback
+      </h1>
 
-    function getCurrentCards() {
-      var gridId = step === 1 ? 'grid1' : 'grid2';
-      return Array.prototype.slice.call(document.querySelectorAll('#' + gridId + ' .channel-card'));
-    }
+      <!-- Cashback Pill Badge -->
+      <div class="inline-flex items-center justify-center px-5 py-1.5 rounded-full bg-white/[0.08] border border-purple-300/15 backdrop-blur-md shadow-inner mb-6">
+        <span class="text-xs font-medium text-purple-100 tracking-wide">
+          ₹399 Cashback
+        </span>
+      </div>
 
-    function updateProgress() {
-      var cards = getCurrentCards();
-      var total = cards.length;
-      var joined = cards.filter(function (c) {
-        return c.classList.contains('joined');
-      }).length;
-      var remaining = total - joined;
-      var pct = total > 0 ? Math.round((joined / total) * 100) : 0;
+      <!-- Phone Number Input Form -->
+      <form id="claimForm" class="w-full space-y-4" novalidate>
+        <div class="w-full">
+          <div id="inputWrapper" class="relative w-full rounded-2xl bg-[#27163e]/80 border border-purple-400/20 focus-within:border-pink-400/70 focus-within:ring-2 focus-within:ring-pink-500/25 transition-all duration-200 shadow-inner">
+            <input 
+              type="tel" 
+              id="phoneInput"
+              inputmode="numeric"
+              maxlength="10"
+              autocomplete="tel"
+              placeholder="Enter your Phone Number"
+              aria-label="Enter your Phone Number"
+              class="w-full bg-transparent text-center text-[15px] font-medium text-white placeholder-purple-200/55 py-3.5 px-4 rounded-2xl focus:outline-none tracking-wide"
+            />
+          </div>
+          <!-- Inline Validation Error Message -->
+          <p id="errorMsg" class="hidden text-center text-xs font-medium text-pink-400 mt-2 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-circle-exclamation text-[11px]"></i>
+            <span id="errorText">Please enter a valid 10-digit mobile number</span>
+          </p>
+        </div>
 
-      document.getElementById('joinedCountText').textContent = joined + ' / ' + total + ' Joined';
-      var remText = document.getElementById('remCountText');
-      remText.textContent = remaining + ' Remaining';
-      remText.classList.toggle('complete', remaining === 0);
-      document.getElementById('barFill').style.width = pct + '%';
+        <!-- Primary Gradient CTA Button -->
+        <button 
+          type="submit"
+          id="claimBtn"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#8b3dff] via-[#b845e8] to-[#eb64b7] hover:from-[#964dff] hover:via-[#c452f2] hover:to-[#f272c0] active:scale-[0.985] text-white font-semibold text-[15px] shadow-[0_8px_28px_rgba(184,69,232,0.45)] hover:shadow-[0_10px_34px_rgba(235,100,183,0.6)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Claim ₹399 Now</span>
+          <i class="fa-solid fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1"></i>
+        </button>
+      </form>
+    </div>
 
-      var actionBtn = document.getElementById('actionBtn');
-      if (remaining === 0) {
-        actionBtn.classList.add('ready');
-        actionBtn.textContent = step === 1 ? 'Done → (Next Step)' : 'Claim ₹399 Cashback ✓';
-      } else {
-        actionBtn.classList.remove('ready');
-        actionBtn.textContent = 'Done →';
+    <!-- Subtle Horizontal Neon Divider -->
+    <div class="w-full my-6 flex items-center justify-center">
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-purple-400/25 to-transparent"></div>
+    </div>
+
+    <!-- Bottom Section: HOW TO CLAIM -->
+    <div class="w-full flex-1 flex flex-col min-h-0">
+      <div class="flex items-center gap-2.5 mb-3.5 px-0.5">
+        <span class="w-5 h-5 rounded-md bg-gradient-to-br from-[#a855f7] to-[#ec4899] shadow-[0_0_12px_rgba(217,70,239,0.65)] inline-block shrink-0"></span>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-white/95">
+          HOW TO CLAIM
+        </h2>
+      </div>
+
+      <div class="steps-scroll space-y-3 overflow-y-auto pr-1.5 max-h-[265px]">
+        <!-- Step 1 -->
+        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.045] border border-purple-300/10 backdrop-blur-sm hover:bg-white/[0.065] transition-colors">
+          <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-[#8b5cf6] to-[#6d28d9] shadow-[0_2px_10px_rgba(139,92,246,0.5)] flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">
+            1
+          </div>
+          <p class="text-[12.5px] leading-relaxed text-purple-100/80 font-normal">
+            Enter your 10-digit Phone Number above and click <span class="text-white font-medium">Claim ₹399 Now</span> to lock your cashback reward.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.045] border border-purple-300/10 backdrop-blur-sm hover:bg-white/[0.065] transition-colors">
+          <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-[#8b5cf6] to-[#6d28d9] shadow-[0_2px_10px_rgba(139,92,246,0.5)] flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">
+            2
+          </div>
+          <p class="text-[12.5px] leading-relaxed text-purple-100/80 font-normal">
+            Confirm your mobile number in the popup box and proceed to the official <span class="text-white font-medium">PhonPe Cashback</span> portal.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.045] border border-purple-300/10 backdrop-blur-sm hover:bg-white/[0.065] transition-colors">
+          <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-[#8b5cf6] to-[#6d28d9] shadow-[0_2px_10px_rgba(139,92,246,0.5)] flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">
+            3
+          </div>
+          <p class="text-[12.5px] leading-relaxed text-purple-100/80 font-normal">
+            Complete quick verification using the same number and your <span class="text-pink-300 font-medium">₹399 Cashback</span> will be credited automatically.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmation Modal ("Are You Sure Use This Number") -->
+  <div 
+    id="confirmModal" 
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#090312]/80 backdrop-blur-md transition-opacity duration-200 opacity-0"
+  >
+    <div 
+      id="modalCard"
+      class="relative w-full max-w-[350px] rounded-3xl bg-gradient-to-b from-[#2b1447] to-[#190b2d] border border-purple-400/30 shadow-[0_20px_60px_rgba(0,0,0,0.85),0_0_30px_rgba(168,85,247,0.25)] p-6 text-center transform scale-95 transition-transform duration-200"
+    >
+      <div class="mx-auto mb-4 w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600/30 to-pink-500/30 border border-pink-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(236,72,153,0.3)]">
+        <i class="fa-solid fa-mobile-screen-button text-2xl text-pink-400"></i>
+      </div>
+
+      <h3 id="modalTitle" class="text-lg font-bold text-white leading-snug mb-2">
+        Are You Sure Use This Number?
+      </h3>
+
+      <div class="my-4 py-2.5 px-4 rounded-xl bg-black/35 border border-purple-400/20 inline-flex items-center justify-center gap-2">
+        <span class="text-xs font-semibold text-purple-300">+91</span>
+        <span id="displayPhoneNumber" class="text-base font-bold tracking-widest text-white">
+          0000000000
+        </span>
+      </div>
+
+      <p class="text-xs text-purple-200/70 mb-6 leading-relaxed">
+        Your ₹399 cashback reward will be linked to this mobile number.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button 
+          type="button" 
+          id="cancelModalBtn"
+          class="py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] active:scale-95 border border-white/10 text-sm font-semibold text-purple-100 transition-all cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button 
+          type="button" 
+          id="confirmYesBtn"
+          class="py-3 px-4 rounded-xl bg-gradient-to-r from-[#8b3dff] to-[#eb64b7] hover:from-[#9852ff] hover:to-[#f075c1] active:scale-95 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(235,100,183,0.45)] transition-all cursor-pointer"
+        >
+          Yes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK + Interactive Validation, Modal & Redirect Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBAOiioHdckcmwUDoap9R5QIuKeN4YdlGI",
+      authDomain: "reward444.firebaseapp.com",
+      projectId: "reward444",
+      storageBucket: "reward444.firebasestorage.app",
+      messagingSenderId: "1001422841402",
+      appId: "1:1001422841402:web:fe132944a8644f56e47703",
+      measurementId: "G-8WVV2XJM4D"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    const claimForm = document.getElementById('claimForm');
+    const phoneInput = document.getElementById('phoneInput');
+    const inputWrapper = document.getElementById('inputWrapper');
+    const errorMsg = document.getElementById('errorMsg');
+    const errorText = document.getElementById('errorText');
+
+    const confirmModal = document.getElementById('confirmModal');
+    const modalCard = document.getElementById('modalCard');
+    const displayPhoneNumber = document.getElementById('displayPhoneNumber');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const confirmYesBtn = document.getElementById('confirmYesBtn');
+
+    phoneInput.addEventListener('input', (e) => {
+      const cleaned = e.target.value.replace(/\D/g, '').slice(0, 10);
+      e.target.value = cleaned;
+      if (cleaned.length > 0) {
+        hideError();
       }
+    });
+
+    function showError(message) {
+      errorText.textContent = message;
+      errorMsg.classList.remove('hidden');
+      inputWrapper.classList.remove('border-purple-400/20');
+      inputWrapper.classList.add('border-pink-500', 'animate-shake');
+      setTimeout(() => {
+        inputWrapper.classList.remove('animate-shake');
+      }, 450);
     }
 
-    function joinChannel(card) {
-      if (!card) return;
-      card.classList.add('joined');
-
-      var badge = card.querySelector('.tg-badge');
-      if (badge) {
-        badge.textContent = '✓';
-      }
-
-      var btn = card.querySelector('.card-btn');
-      if (btn) {
-        btn.textContent = 'Joined ✓';
-      }
-
-      updateProgress();
+    function hideError() {
+      errorMsg.classList.add('hidden');
+      inputWrapper.classList.remove('border-pink-500');
+      inputWrapper.classList.add('border-purple-400/20');
     }
 
-    function handleDoneClick() {
-      var cards = getCurrentCards();
-      var allJoined = cards.every(function (c) {
-        return c.classList.contains('joined');
+    function openModal(phone) {
+      displayPhoneNumber.textContent = phone;
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        confirmModal.classList.remove('opacity-0');
+        modalCard.classList.remove('scale-95');
+        modalCard.classList.add('scale-100');
       });
+    }
 
-      if (!allJoined) {
-        showToast('Pehle sabhi ' + cards.length + ' channels join karein!');
+    function closeModal() {
+      confirmModal.classList.add('opacity-0');
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+      setTimeout(() => {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      }, 200);
+    }
+
+    claimForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = phoneInput.value.trim();
+
+      if (!phone) {
+        showError('Please enter your mobile number');
+        phoneInput.focus();
         return;
       }
 
-      if (step === 1) {
-        step = 2;
-        document.getElementById('stepTag').textContent = 'Step 2 of 2';
-        document.getElementById('ind1').classList.remove('active');
-        document.getElementById('ind1').classList.add('done');
-        document.getElementById('ind2').classList.add('active');
-        document.getElementById('statusDesc').innerHTML = 'Ab baaki <strong>6 Telegram Channels</strong> join karein aur cashback claim karein.';
-        document.getElementById('step1Section').classList.add('hidden');
-        document.getElementById('step2Section').classList.remove('hidden');
-        updateProgress();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        document.getElementById('ind2').classList.remove('active');
-        document.getElementById('ind2').classList.add('done');
-        var targetUrl = 'payment.html';
-        if (phone) {
-          targetUrl += '?phone=' + encodeURIComponent(phone);
-        }
-        window.location.href = targetUrl;
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        showError('Please enter a valid 10-digit mobile number');
+        phoneInput.focus();
+        return;
       }
-    }
 
-    updateProgress();
+      hideError();
+      openModal(phone);
+    });
+
+    cancelModalBtn.addEventListener('click', closeModal);
+
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) {
+        closeModal();
+      }
+    });
+
+    // Yes Click -> Save number to Firebase Firestore & Redirect to home.html
+    confirmYesBtn.addEventListener('click', async () => {
+      const phone = phoneInput.value.trim();
+      confirmYesBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+      confirmYesBtn.disabled = true;
+
+      try {
+        localStorage.setItem('claimedPhoneNumber', phone);
+      } catch (err) {}
+
+      try {
+        await addDoc(collection(db, "claimed_numbers"), {
+          phone: phone,
+          countryCode: "+91",
+          reward: "₹399",
+          createdAt: serverTimestamp(),
+          userAgent: navigator.userAgent
+        });
+      } catch (error) {
+        console.error("Firebase save error:", error);
+      }
+
+      window.location.href = 'home.html';
+    });
   </script>
 </body>
-  </html>
+</html>
